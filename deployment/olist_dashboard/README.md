@@ -323,3 +323,7 @@ network storage.
 
 The link (`olist-ops-e5abckh8h0hfahdp.eastasia-01.azurewebsites.net`) is tied
 to this Azure account, so `delete` followed by `create` gives the same link.
+
+This deployment was taken down on 2 Dec 2026, after the course, to stop its
+running cost. An interactive demo of the same dashboard replaces it:
+https://joshualumzy.github.io/olist-dashboard-demo/

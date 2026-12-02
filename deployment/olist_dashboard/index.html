@@ -604,7 +604,7 @@
     .pinned-grid{grid-template-columns:1fr}
     .page-head{align-items:flex-start}
     .page-meta{align-items:flex-start;text-align:left}
-    .ask-layout{grid-template-columns:1fr}
+    .ask-layout{grid-template-columns:minmax(0,1fr)}
     .ask-history{position:static;max-height:none}
     .ask-chat-list{flex-direction:row;overflow-x:auto;overflow-y:visible;padding-bottom:4px}
     .ask-chat-item{min-width:190px;max-width:250px}
@@ -646,10 +646,13 @@
   @media (max-width:480px){
     .topbar{gap:8px}
     .brand-text{display:none}
+    .date-cluster{flex-wrap:wrap;justify-content:flex-end;row-gap:4px}
     .asof-line{font-size:11px;gap:4px}
     .asof-input{width:112px;padding:3px 4px;font-size:10.5px}
     .nav button{padding:0 10px}
     .hotspot-overall{text-align:left}
+    .ask-chat-list{flex-direction:column;overflow-x:visible;overflow-y:auto}
+    .ask-chat-item{min-width:0;max-width:none}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -660,7 +663,7 @@
   }
 
   /* MONITOR:START */
-  .monitor-section{margin-top:26px;display:grid;gap:16px;position:relative;z-index:0;scroll-margin-top:84px}
+  .monitor-section{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;position:relative;z-index:0;scroll-margin-top:84px}
   .monitor-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
   .monitor-head h2{font-size:20px;font-weight:600;letter-spacing:-.02em;margin-top:4px}
   .monitor-note{max-width:760px;font-size:12.5px;color:var(--muted);margin-top:6px}
@@ -697,6 +700,7 @@
   .monitor-model-head strong{font-size:13px;font-weight:600}
   .monitor-model-head span{font-size:11px;color:var(--faint)}
   .monitor-table{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums}
+  .monitor-table-wrap{overflow-x:auto;min-width:0}
   .monitor-table th,.monitor-table td{padding:5px 7px;border-bottom:1px solid #EDF3F6;text-align:right;white-space:nowrap}
   .monitor-table th:first-child,.monitor-table td:first-child{text-align:left;white-space:normal}
   .monitor-table thead th{font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);font-weight:500;background:var(--surface-2)}

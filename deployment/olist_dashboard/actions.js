@@ -696,4 +696,12 @@
   };
 
   bind();
+
+  // The address can open this tab directly (#actions); overview.js runs before this
+  // script, so it could not call PrazoActions.open when the view was shown.
+  var actionsView = $("view-actions");
+  if (actionsView && !actionsView.hidden && !state.current) {
+    var dateInput = $("asof-date");
+    open(dateInput && dateInput.value ? dateInput.value : state.date);
+  }
 })();

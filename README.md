@@ -2,6 +2,8 @@
 
 We predict how long an Olist order will take to arrive (regression) and flag which parcels are at risk of missing their promised date when the carrier picks them up (classification). The stakeholder is Olist's operations team. Phase 1 explored the data and built a dashboard. Phase 2 built and compared the models. Phase 3 deploys them as an application.
 
+**Try the dashboard:** [interactive demo](https://joshualumzy.github.io/olist-dashboard-demo/). The live Azure deployment was taken down on 2 Dec 2026, after the course, to stop its running cost. The demo replays the same dashboard for one morning (22 Aug 2018).
+
 ## Repository layout
 
 ```

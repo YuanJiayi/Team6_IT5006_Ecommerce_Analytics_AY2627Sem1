@@ -62,6 +62,10 @@ PERCENT_BEFORE_RE = re.compile(
     r"(?:is|was|are|were|of|at|equals?|:|=)?\s*$",
     re.IGNORECASE,
 )
+PERCENT_OF_QUANTITY_BEFORE_RE = re.compile(
+    r"\d\s*(?:%|\b(?:percent(?:age)?|pct|per[\s-]?cent))\s*of\s*$",
+    re.IGNORECASE,
+)
 PERCENT_POINT_AFTER_RE = re.compile(
     r"^\s*[-\u2013\u2014]?\s*(?:percentage|per[\s-]?cent|pct)\s*[-\s]?points?\b",
     re.IGNORECASE,
@@ -1672,6 +1676,10 @@ def _is_percent_claim(text, match):
     if PERCENT_AFTER_RE.match(after):
         return True
     before = text[max(0, match.start() - 40) : match.start()]
+    if PERCENT_OF_QUANTITY_BEFORE_RE.search(before):
+        # "17.4% of 23 deliveries": the number after "of" is the quantity the
+        # percent applies to, so it is grounded as an ordinary returned number.
+        return False
     return bool(PERCENT_BEFORE_RE.search(before))
 
 

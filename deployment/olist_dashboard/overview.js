@@ -336,6 +336,34 @@
     });
   }
 
+  // The address always matches the visible tab: #overview, #ask, #actions, #models
+  // and #models/<name> for a selected model (that last one is written by models.js).
+  const VIEW_HASH = { overview: "#overview", ask: "#ask", actions: "#actions", drift: "#models" };
+
+  function viewFromHash() {
+    const hash = window.location.hash || "";
+    if (/^#models(\/|$)/.test(hash)) return "drift";
+    const match = /^#(overview|ask|actions|models)$/.exec(hash);
+    if (!match) return "overview";
+    return match[1] === "models" ? "drift" : match[1];
+  }
+
+  function pushViewHash(name) {
+    const target = VIEW_HASH[name];
+    if (!target || window.location.hash === target) return;
+    // A model deep link (#models/<name>) already names this tab; keep it.
+    if (name === "drift" && /^#models\//.test(window.location.hash || "")) return;
+    if (window.history && window.history.pushState) {
+      window.history.pushState(null, "", target);
+    } else {
+      window.location.hash = target.slice(1);
+    }
+  }
+
+  function setViewFromHash() {
+    setView(viewFromHash());
+  }
+
   function setView(name) {
     state.view = name;
     if (name === "ask" && state.askUnread) {
@@ -1953,13 +1981,16 @@
 
     all("[data-view]").forEach(function (button) {
       button.addEventListener("click", function () {
-        setView(button.getAttribute("data-view"));
+        const name = button.getAttribute("data-view");
+        pushViewHash(name);
+        setView(name);
       });
     });
     const brand = document.querySelector("[data-nav='overview']");
     if (brand) {
       brand.addEventListener("click", function (event) {
         event.preventDefault();
+        pushViewHash("overview");
         setView("overview");
       });
     }
@@ -2087,6 +2118,9 @@
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(redrawAllCharts, 120);
     });
+
+    // Back/Forward (and any other hash change) always shows the tab in the address.
+    window.addEventListener("hashchange", setViewFromHash);
   }
 
   setupTips();
@@ -2094,5 +2128,7 @@
   state.pins = loadPins();
   restoreAsk();
   renderAll();
-  setView("overview");
+  // Open the tab named in the address (#overview, #ask, #actions, #models,
+  // #models/<name>); no hash means Overview.
+  setViewFromHash();
 })();

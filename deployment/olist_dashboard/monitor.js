@@ -114,7 +114,11 @@
       tbody.appendChild(tr);
     });
     element.appendChild(tbody);
-    return element;
+    // The cells never wrap, so on narrow screens the table must scroll inside its
+    // own box (same approach as the Actions tab) instead of widening the page.
+    var wrap = node("div", "monitor-table-wrap");
+    wrap.appendChild(element);
+    return wrap;
   }
 
   function block(title) {

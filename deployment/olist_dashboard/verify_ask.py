@@ -1246,6 +1246,41 @@ class AskBehaviourTests(unittest.TestCase):
                         result, "share", "SELECT 1", as_of,
                     )
 
+    def test_percent_of_quantity_grounds_the_quantity_as_a_plain_number(self):
+        as_of = ask_service.parse_iso(AS_OF)
+        result = {
+            "columns": ["category", "late_pct", "deliveries"],
+            "rows": [
+                {"category": "Computers", "late_pct": 17.4, "deliveries": 23},
+                {"category": "Dvds", "late_pct": 11.1, "deliveries": 9},
+            ],
+            "row_count": 2,
+        }
+
+        def validate(answer):
+            return ask_service.validate_synthesis(
+                {"action": "answer", "title": "Late rate",
+                 "answer": answer, "chart": None},
+                result, "late rate", "SELECT 1", as_of,
+            )
+
+        for answer in (
+            "Computers were 17.4% of 23 deliveries late.",
+            "Computers were 17.4 percent of 23 deliveries late.",
+            "Dvds were 11.1 % of 9 deliveries late.",
+        ):
+            with self.subTest(answer=answer):
+                self.assertEqual(validate(answer)["answer"], answer)
+        rejected = [
+            "Computers were 17.4% of 32 deliveries late.",  # 23 + 9, cross-row
+            "Computers were 17.4% of 99 deliveries late.",  # not returned
+            "Computers were 17% of 23 deliveries late.",  # inexact percent
+        ]
+        for answer in rejected:
+            with self.subTest(answer=answer):
+                with self.assertRaises(ask_service.ModelResponseError):
+                    validate(answer)
+
     def test_rounded_and_comparative_percent_thresholds_are_rejected(self):
         as_of = ask_service.parse_iso(AS_OF)
         result = {
